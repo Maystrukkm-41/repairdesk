@@ -1,0 +1,8 @@
+# Перевірка критеріїв приймання (FR-01)
+
+| AC | Вхідні дані (початковий стан заявки та майстра) | Очікуваний результат | Фактичний результат | Статус |
+| :--- | :--- | :--- | :--- | :--- |
+| **AC-01** | Заявка: `status="new"`, `technician_id=None`, `mode="remote"`. Майстер: `id=101`, `active=True`, `mode="remote"`. | `ok=True`; `technician_id=101`, `status="in_progress"`. | `ok=True`; `reason='Майстра успішно призначено'`, `technician_id=101`, `status="in_progress"`. | **PASS** |
+| **AC-02** | Заявка: `status="new"`, `technician_id=None`, `mode="onsite"`. Майстер: `id=102`, `active=True`, `mode="both"`. | `ok=True`; `technician_id=102`, `status="in_progress"`. | `ok=True`; `reason='Майстра успішно призначено'`, `technician_id=102`, `status="in_progress"`. | **PASS** |
+| **AC-03** | Заявка: `status="new"`, `technician_id=None`, `mode="onsite"`. Майстер: `id=103`, `active=True`, `mode="remote"`. | `ok=False` (невідповідність формату); заявка без змін (`status="new"`, `technician_id=None`). | `ok=False`; `reason='Формат майстра (remote) не відповідає формату заявки (onsite)'`, заявка без змін. | **PASS** |
+| **AC-04** | Заявка: `status="new"`, `technician_id=None`, `mode="onsite"`. Майстер: `id=104`, `active=False`, `mode="both"`. | `ok=False` (майстер неактивний); заявка без змін (`status="new"`, `technician_id=None`). | `ok=False`; `reason='Майстер неактивний'`, заявка без змін. | **PASS** |
